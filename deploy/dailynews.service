@@ -1,0 +1,24 @@
+# /etc/systemd/system/dailynews.service
+# Loyiha: /opt/tg_bot_daily_news
+# Foydalanuvchi: dailynews (sudo useradd --system --create-home --home-dir /opt/tg_bot_daily_news --shell /usr/sbin/nologin dailynews)
+
+[Unit]
+Description=Telegram daily news report bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=dailynews
+Group=dailynews
+WorkingDirectory=/opt/tg_bot_daily_news
+ExecStart=/opt/tg_bot_daily_news/.venv/bin/python bot.py run
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+Environment=TZ=Asia/Tashkent
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

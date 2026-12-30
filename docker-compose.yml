@@ -1,0 +1,17 @@
+services:
+  bot:
+    build: .
+    container_name: daily-news-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - TZ=Asia/Tashkent
+    volumes:
+      - ./data:/app/data
+    stdin_open: true
+    tty: true
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
